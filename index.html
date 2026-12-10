@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Recipe scaler</title>
+    <style>
+      body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; }
+      .plate { display: inline-block; font-size: 2.5rem; margin: 0.25rem;
+               padding: 0.5rem; border: 2px solid #999; border-radius: 50%; }
+      button { font-size: 1rem; margin-right: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Recipe scaler</h1>
+    <p>Scale the recipe:
+      <button data-factor="1">1x</button>
+      <button data-factor="2">2x</button>
+      <button data-factor="3">3x</button>
+      <button data-factor="4">4x</button>
+    </p>
+    <h2 id="title"></h2>
+    <div id="plates"></div>
+    <ul id="ingredients"></ul>
+
+    <script type="module">
+      import { scale } from "./scale.js";
+
+      function show(factor) {
+        const scaled = scale(factor);
+        document.getElementById("title").textContent =
+          `${scaled.name} for ${scaled.servings}`;
+        document.getElementById("plates").innerHTML =
+          '<span class="plate">🥞</span>'.repeat(scaled.servings);
+        document.getElementById("ingredients").innerHTML = Object.entries(
+          scaled.ingredients
+        )
+          .map(([item, quantity]) => `<li>${item}: ${quantity}</li>`)
+          .join("");
+      }
+
+      document.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => show(Number(button.dataset.factor)));
+      });
+      show(1);
+    </script>
+  </body>
+</html>
